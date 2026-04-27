@@ -1,0 +1,49 @@
+{% extends 'tracking/base.html' %}
+
+{% block title %}Главная - LogisticsTracker{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Отслеживание посылок</h1>
+    <p>Быстро, надёжно, удобно</p>
+    {% if not user.is_authenticated %}
+    <div class="hero-buttons">
+        <a href="{% url 'register' %}" class="btn btn-primary btn-large">Начать отслеживание</a>
+        <a href="{% url 'login' %}" class="btn btn-secondary btn-large">Войти</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <span class="feature-icon">🚀</span>
+        <h3>Быстрая доставка</h3>
+        <p>Оптимальные маршруты и сроки</p>
+    </div>
+    <div class="feature-card">
+        <span class="feature-icon">📍</span>
+        <h3>Отслеживание</h3>
+        <p>В реальном времени в личном кабинете</p>
+    </div>
+    <div class="feature-card">
+        <span class="feature-icon">️</span>
+        <h3>Надёжность</h3>
+        <p>Гарантия сохранности груза</p>
+    </div>
+</div>
+
+<div class="recent-deliveries">
+    <h2>Последние доставленные посылки</h2>
+    <div class="packages-grid">
+        {% for package in recent_packages %}
+        <div class="package-card">
+            <h4>{{ package.tracking_number }}</h4>
+            <p>{{ package.origin_city }} → {{ package.destination_city }}</p>
+            <span class="status-badge status-{{ package.status }}">{{ package.get_status_display }}</span>
+        </div>
+        {% empty %}
+        <p class="no-data">Пока нет доставленных посылок</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

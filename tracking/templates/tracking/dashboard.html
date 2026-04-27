@@ -1,0 +1,50 @@
+{% extends 'tracking/base.html' %}
+
+{% block title %}Личный кабинет - LogisticsTracker{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Мои посылки</h2>
+    <a href="{% url 'package_create' %}" class="btn btn-primary">+ Добавить посылку</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.total }}</span>
+        <span class="stat-label">Всего</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.in_transit }}</span>
+        <span class="stat-label">В пути</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.delivered }}</span>
+        <span class="stat-label">Доставлено</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.pending }}</span>
+        <span class="stat-label">Ожидает</span>
+    </div>
+</div>
+
+<div class="packages-list">
+    {% for package in packages %}
+    <div class="package-item">
+        <div class="package-info">
+            <h4>{{ package.tracking_number }}</h4>
+            <p>{{ package.origin_city }} → {{ package.destination_city }}</p>
+            <small>{{ package.recipient }} | {{ package.created_at|date:"d.m.Y" }}</small>
+        </div>
+        <div class="package-actions">
+            <span class="status-badge status-{{ package.status }}">{{ package.get_status_display }}</span>
+            <a href="{% url 'package_detail' package.pk %}" class="btn btn-sm">Подробнее</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="no-packages">
+        <p>У вас пока нет посылок</p>
+        <a href="{% url 'package_create' %}" class="btn btn-primary">Создать первую</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

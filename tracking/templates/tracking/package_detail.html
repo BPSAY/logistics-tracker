@@ -1,0 +1,49 @@
+{% extends 'tracking/base.html' %}
+
+{% block title %}{{ package.tracking_number }} - LogisticsTracker{% endblock %}
+
+{% block content %}
+<div class="package-detail">
+    <div class="detail-header">
+        <a href="{% url 'dashboard' %}" class="back-link">← Назад</a>
+        <h2>{{ package.tracking_number }}</h2>
+        <div class="detail-actions">
+            <a href="{% url 'package_edit' package.pk %}" class="btn btn-secondary">Редактировать</a>
+            <a href="{% url 'package_delete' package.pk %}" class="btn btn-danger">Удалить</a>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-card">
+            <h3>Информация</h3>
+            <div class="info-row"><span>Отправитель:</span><strong>{{ package.sender }}</strong></div>
+            <div class="info-row"><span>Получатель:</span><strong>{{ package.recipient }}</strong></div>
+            <div class="info-row"><span>Телефон:</span><strong>{{ package.recipient_phone }}</strong></div>
+            <div class="info-row"><span>Откуда:</span><strong>{{ package.origin_city }}</strong></div>
+            <div class="info-row"><span>Куда:</span><strong>{{ package.destination_city }}</strong></div>
+            <div class="info-row"><span>Вес:</span><strong>{{ package.weight }} кг</strong></div>
+            <div class="info-row"><span>Статус:</span><span class="status-badge status-{{ package.status }}">{{ package.get_status_display }}</span></div>
+            <div class="info-row"><span>Ожидаемая доставка:</span><strong>{{ package.expected_delivery|default:"Не указана" }}</strong></div>
+        </div>
+
+        <div class="detail-card">
+            <h3>История статусов</h3>
+            <div class="timeline">
+                {% for history in package.status_history.all %}
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <strong>{{ history.get_status_display }}</strong>
+                        <small>{{ history.timestamp|date:"d.m.Y H:i" }}</small>
+                        {% if history.location %}<p>📍 {{ history.location }}</p>{% endif %}
+                        {% if history.note %}<p class="note">{{ history.note }}</p>{% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <p>История пуста</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

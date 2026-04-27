@@ -1,0 +1,17 @@
+{% extends 'tracking/base.html' %}
+
+{% block title %}Удаление - LogisticsTracker{% endblock %}
+
+{% block content %}
+<div class="confirm-container">
+    <h2>Удалить посылку?</h2>
+    <p>Вы уверены, что хотите удалить посылку <strong>{{ object.tracking_number }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
